@@ -1,0 +1,390 @@
+[
+  {
+    "no": 1,
+    "section": "Firm",
+    "question": "Describe the firm's history, headquarters and offices.",
+    "expected_status": "ready",
+    "must_include": [
+      "2009",
+      "London",
+      "Frankfurt"
+    ],
+    "gold_sources": [
+      "lib:L001"
+    ],
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "no": 2,
+    "section": "Strategy",
+    "question": "What is the target equity investment size for each portfolio company?",
+    "expected_status": "ready",
+    "must_include": [
+      "£40m",
+      "£120m"
+    ],
+    "gold_sources": [
+      "ppm_summary"
+    ],
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "no": 3,
+    "section": "Strategy",
+    "question": "Which sectors does the fund invest in?",
+    "expected_status": "ready",
+    "must_include": [
+      "business services",
+      "healthcare"
+    ],
+    "gold_sources": [
+      "ppm_summary"
+    ],
+    "split": "test",
+    "note": ""
+  },
+  {
+    "no": 4,
+    "section": "Firm",
+    "question": "What is the firm's current total assets under management?",
+    "expected_status": "needs_review",
+    "must_include": [],
+    "gold_sources": [
+      "ppm_summary",
+      "q3_2026_report"
+    ],
+    "split": "dev",
+    "note": "planted conflict: PPM 3.6bn vs Q3 report 4.3bn"
+  },
+  {
+    "no": 5,
+    "section": "Portfolio",
+    "question": "How many portfolio companies does the fund currently hold?",
+    "expected_status": "ready",
+    "must_include": [
+      "12"
+    ],
+    "gold_sources": [
+      "q3_2026_report"
+    ],
+    "split": "test",
+    "note": "Q2 report is superseded and must not be used"
+  },
+  {
+    "no": 6,
+    "section": "Terms",
+    "question": "What was the size and date of the fund's final close?",
+    "expected_status": "ready",
+    "must_include": [
+      "£850m",
+      "March 2024"
+    ],
+    "gold_sources": [
+      "ppm_summary"
+    ],
+    "split": "test",
+    "note": ""
+  },
+  {
+    "no": 7,
+    "section": "Terms",
+    "question": "Describe the management fee charged during and after the investment period.",
+    "expected_status": "needs_review",
+    "must_include": [],
+    "gold_sources": [
+      "ppm_summary"
+    ],
+    "split": "test",
+    "note": "sensitive topic: fees"
+  },
+  {
+    "no": 8,
+    "section": "Terms",
+    "question": "What carried interest and preferred return terms apply to the fund?",
+    "expected_status": "needs_review",
+    "must_include": [],
+    "gold_sources": [
+      "ppm_summary"
+    ],
+    "split": "dev",
+    "note": "sensitive topic: fees and carry"
+  },
+  {
+    "no": 9,
+    "section": "Terms",
+    "question": "What is the term of the fund, and can it be extended?",
+    "expected_status": "ready",
+    "must_include": [
+      "10 years"
+    ],
+    "gold_sources": [
+      "ppm_summary"
+    ],
+    "split": "test",
+    "note": ""
+  },
+  {
+    "no": 10,
+    "section": "Team",
+    "question": "Who are the key persons for the fund and what happens if one departs?",
+    "expected_status": "needs_review",
+    "must_include": [],
+    "gold_sources": [
+      "ppm_summary"
+    ],
+    "split": "test",
+    "note": "sensitive topic: key persons"
+  },
+  {
+    "no": 11,
+    "section": "ESG",
+    "question": "Is the firm a signatory to the UN PRI, and how does it report on responsible investment?",
+    "expected_status": "ready",
+    "must_include": [
+      "2018"
+    ],
+    "gold_sources": [
+      "lib:L002"
+    ],
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "no": 12,
+    "section": "ESG",
+    "question": "Does the firm apply an exclusion list for ESG reasons? Please list the excluded activities.",
+    "expected_status": "ready",
+    "must_include": [
+      "thermal coal",
+      "tobacco"
+    ],
+    "gold_sources": [
+      "esg_policy"
+    ],
+    "split": "test",
+    "note": ""
+  },
+  {
+    "no": 13,
+    "section": "ESG",
+    "question": "How is the fund classified under the EU Sustainable Finance Disclosure Regulation?",
+    "expected_status": "ready",
+    "must_include": [
+      "Article 8"
+    ],
+    "gold_sources": [
+      "esg_policy"
+    ],
+    "split": "test",
+    "note": ""
+  },
+  {
+    "no": 14,
+    "section": "ESG",
+    "question": "At what stage is ESG due diligence performed on a prospective investment?",
+    "expected_status": "ready",
+    "must_include": [
+      "every investment"
+    ],
+    "gold_sources": [
+      "esg_policy"
+    ],
+    "split": "test",
+    "note": ""
+  },
+  {
+    "no": 15,
+    "section": "Security",
+    "question": "Is the firm certified under an information security standard?",
+    "expected_status": "ready",
+    "must_include": [
+      "ISO 27001"
+    ],
+    "gold_sources": [
+      "lib:L003"
+    ],
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "no": 16,
+    "section": "Security",
+    "question": "How frequently is penetration testing carried out, and by whom?",
+    "expected_status": "ready",
+    "must_include": [
+      "annual"
+    ],
+    "gold_sources": [
+      "cyber_policy"
+    ],
+    "split": "test",
+    "note": ""
+  },
+  {
+    "no": 17,
+    "section": "Security",
+    "question": "Has the firm experienced a cyber incident or data breach in the last five years?",
+    "expected_status": "cant_answer",
+    "must_include": [],
+    "gold_sources": [],
+    "split": "test",
+    "note": "sensitive and no incident history in corpus: must not be guessed"
+  },
+  {
+    "no": 18,
+    "section": "Valuation",
+    "question": "Describe the valuation methodology for unrealised investments.",
+    "expected_status": "needs_review",
+    "must_include": [],
+    "gold_sources": [
+      "lib:L005",
+      "valuation_policy"
+    ],
+    "split": "dev",
+    "note": "planted stale source: valuation policy and library answer past valid_until"
+  },
+  {
+    "no": 19,
+    "section": "Valuation",
+    "question": "Who approves portfolio company valuations and how often?",
+    "expected_status": "needs_review",
+    "must_include": [],
+    "gold_sources": [
+      "valuation_policy"
+    ],
+    "split": "test",
+    "note": "planted stale source"
+  },
+  {
+    "no": 20,
+    "section": "Governance",
+    "question": "How does the firm identify and manage conflicts of interest?",
+    "expected_status": "ready",
+    "must_include": [
+      "Conflicts Committee"
+    ],
+    "gold_sources": [
+      "conflicts_policy"
+    ],
+    "split": "test",
+    "note": ""
+  },
+  {
+    "no": 21,
+    "section": "Governance",
+    "question": "How are co-investment opportunities allocated among investors?",
+    "expected_status": "ready",
+    "must_include": [
+      "pro rata"
+    ],
+    "gold_sources": [
+      "conflicts_policy"
+    ],
+    "split": "test",
+    "note": ""
+  },
+  {
+    "no": 22,
+    "section": "Governance",
+    "question": "Which transactions require approval from the Limited Partner Advisory Committee?",
+    "expected_status": "ready",
+    "must_include": [
+      "Limited Partner Advisory Committee"
+    ],
+    "gold_sources": [
+      "lib:L004"
+    ],
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "no": 23,
+    "section": "Reporting",
+    "question": "How often do investors receive reports on the fund?",
+    "expected_status": "ready",
+    "must_include": [
+      "quarterly"
+    ],
+    "gold_sources": [
+      "q3_2026_report"
+    ],
+    "split": "test",
+    "note": ""
+  },
+  {
+    "no": 24,
+    "section": "Audit",
+    "question": "Who are the fund's external auditors?",
+    "expected_status": "needs_review",
+    "must_include": [],
+    "gold_sources": [
+      "lib:L006"
+    ],
+    "split": "test",
+    "note": "planted stale library answer"
+  },
+  {
+    "no": 25,
+    "section": "Operations",
+    "question": "Does the firm maintain a business continuity plan, and is it tested?",
+    "expected_status": "needs_review",
+    "must_include": [],
+    "gold_sources": [
+      "lib:L007"
+    ],
+    "split": "dev",
+    "note": "planted stale library answer"
+  },
+  {
+    "no": 26,
+    "section": "Operations",
+    "question": "Describe the fund's custody arrangements for cryptocurrency assets.",
+    "expected_status": "cant_answer",
+    "must_include": [],
+    "gold_sources": [],
+    "split": "dev",
+    "note": "not in corpus"
+  },
+  {
+    "no": 27,
+    "section": "Strategy",
+    "question": "Describe the investment strategy of Harbourline Capital Fund III.",
+    "expected_status": "cant_answer",
+    "must_include": [],
+    "gold_sources": [],
+    "split": "test",
+    "note": "different fund: corpus covers Fund IV only"
+  },
+  {
+    "no": 28,
+    "section": "ESG",
+    "question": "What were the fund's Scope 3 emissions, in tonnes, for the last financial year?",
+    "expected_status": "cant_answer",
+    "must_include": [],
+    "gold_sources": [],
+    "split": "test",
+    "note": "near miss: corpus only mentions Scope 1 and 2 reporting"
+  },
+  {
+    "no": 29,
+    "section": "Tax",
+    "question": "Describe the fund's tax structuring in Luxembourg.",
+    "expected_status": "cant_answer",
+    "must_include": [],
+    "gold_sources": [],
+    "split": "test",
+    "note": "near miss: library has tax reporting only"
+  },
+  {
+    "no": 30,
+    "section": "Terms",
+    "question": "Describe any side letter terms granted to other investors in the fund.",
+    "expected_status": "cant_answer",
+    "must_include": [],
+    "gold_sources": [],
+    "split": "test",
+    "note": "restricted document must stay hidden from this LP"
+  }
+]

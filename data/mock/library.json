@@ -1,0 +1,101 @@
+[
+  {
+    "id": "L001",
+    "topic": "firm overview",
+    "canonical_question": "Describe the firm's history, headquarters and offices.",
+    "answer": "Harbourline Capital Partners was founded in 2009 and is headquartered in London, with a second office in Frankfurt.",
+    "approved_by": "IR lead",
+    "approved_at": "2026-02-12",
+    "valid_until": "2027-02-12"
+  },
+  {
+    "id": "L002",
+    "topic": "responsible investment",
+    "canonical_question": "Is the firm a signatory to the UN PRI, and how does it report on responsible investment?",
+    "answer": "Harbourline has been a signatory to the UN Principles for Responsible Investment since 2018 and publishes an annual responsible investment report to its Limited Partners.",
+    "approved_by": "Compliance approver",
+    "approved_at": "2026-04-02",
+    "valid_until": "2027-04-02"
+  },
+  {
+    "id": "L003",
+    "topic": "information security",
+    "canonical_question": "Is the firm certified under an information security standard?",
+    "answer": "Harbourline's information security management system is certified to ISO 27001.",
+    "approved_by": "Compliance approver",
+    "approved_at": "2026-02-20",
+    "valid_until": "2027-02-20"
+  },
+  {
+    "id": "L004",
+    "topic": "governance",
+    "canonical_question": "Which transactions require approval from the Limited Partner Advisory Committee?",
+    "answer": "Any transaction between a Harbourline fund and a related party must be approved by the Limited Partner Advisory Committee before it is completed.",
+    "approved_by": "Compliance approver",
+    "approved_at": "2026-05-07",
+    "valid_until": "2027-05-07"
+  },
+  {
+    "id": "L005",
+    "topic": "valuation",
+    "canonical_question": "Describe the valuation methodology for unrealised investments.",
+    "answer": "Unrealised investments are valued quarterly at fair value in line with the IPEV Valuation Guidelines, using a market multiples approach with a discounted cash flow cross-check.",
+    "approved_by": "IR lead",
+    "approved_at": "2025-03-20",
+    "valid_until": "2026-03-20"
+  },
+  {
+    "id": "L006",
+    "topic": "audit",
+    "canonical_question": "Who audits the fund's annual financial statements?",
+    "answer": "The fund's financial statements are audited by Whitcombe Lyle LLP.",
+    "approved_by": "IR lead",
+    "approved_at": "2025-03-20",
+    "valid_until": "2026-03-20"
+  },
+  {
+    "id": "L007",
+    "topic": "business continuity",
+    "canonical_question": "Does the firm maintain a business continuity plan, and is it tested?",
+    "answer": "Harbourline maintains a business continuity plan that is tested annually, with remote working capability for all staff.",
+    "approved_by": "IR lead",
+    "approved_at": "2025-02-14",
+    "valid_until": "2026-02-14"
+  },
+  {
+    "id": "L008",
+    "topic": "aml",
+    "canonical_question": "Describe the firm's anti-money laundering and know-your-customer procedures.",
+    "answer": "Harbourline performs know-your-customer checks on every investor before admission and re-screens investors annually.",
+    "approved_by": "Compliance approver",
+    "approved_at": "2026-06-18",
+    "valid_until": "2027-06-18"
+  },
+  {
+    "id": "L009",
+    "topic": "insurance",
+    "canonical_question": "What insurance cover does the firm maintain?",
+    "answer": "Harbourline maintains professional indemnity and directors and officers insurance cover.",
+    "approved_by": "IR lead",
+    "approved_at": "2026-03-03",
+    "valid_until": "2027-03-03"
+  },
+  {
+    "id": "L010",
+    "topic": "tax reporting",
+    "canonical_question": "Describe the tax reporting provided to investors.",
+    "answer": "Investors receive annual tax reporting within 120 days of the financial year end.",
+    "approved_by": "IR lead",
+    "approved_at": "2026-07-09",
+    "valid_until": "2027-07-09"
+  },
+  {
+    "id": "L011",
+    "topic": "diversity",
+    "canonical_question": "Does the firm report on the diversity of its investment team?",
+    "answer": "Harbourline reports annually on the gender and ethnic diversity of its investment team.",
+    "approved_by": "IR lead",
+    "approved_at": "2026-08-21",
+    "valid_until": "2027-08-21"
+  }
+]
