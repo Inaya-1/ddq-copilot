@@ -7,7 +7,7 @@ A reviewer accepts, edits or rejects each one, and approved answers go back into
 > **This is a mock project.** The fund (Harbourline Capital Fund IV), its documents, its past answers and the investor's
 > questionnaire are all fictional and were written for this demo. No real firm or investor data is used or included.
 
-![Reviewer UI](docs/reviewer_ui.png)
+![Reviewer UI (dark theme shown; it follows your system light/dark setting)](docs/reviewer_ui.png)
 
 ## Run it (free, offline)
 
@@ -16,7 +16,7 @@ pip install -r requirements.txt
 python data/mock/build_mock.py        # regenerates the mock library, questionnaire and golden set
 pytest -q                             # 20 tests
 python eval/run_eval.py --show-failures
-streamlit run app.py                  # reviewer UI; "Draft answers" uses the mock Northgate questionnaire
+streamlit run app.py                  # reviewer UI (open /?draft=1 to start already drafted); "Draft answers" uses the mock Northgate questionnaire
 ```
 
 No API key, no GPU, no download. Retrieval is TF-IDF and the default drafter only reuses sentences from approved sources.
@@ -99,3 +99,11 @@ tests/                   pipeline and app tests
 results/                 saved eval output, including the experiment that did not help
 MEMO.md                  one-page memo for a partner
 ```
+
+## Interface notes
+
+The reviewer UI follows Apple's design guidance ([emilkowalski/skills](https://github.com/emilkowalski/skills), [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill)):
+system font, light and dark themes that follow the system setting, status always shown as a word (never colour alone), 44px
+touch targets, press feedback, one prominent action per view, a segmented filter, a master list with a detail pane, and
+reduced-motion and high-contrast support. The first-run "Draft answers" button is in the page itself (it used to be only in the
+sidebar, which is collapsed on phones). Not done: a screen-reader pass and testing on a real phone.
