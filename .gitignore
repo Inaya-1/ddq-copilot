@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .venv/
+.DS_Store
 
 # never commit secrets
 .env

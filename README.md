@@ -9,9 +9,24 @@ A reviewer accepts, edits or rejects each one, and approved answers go back into
 
 ![Reviewer UI (dark theme shown; it follows your system light/dark setting)](docs/reviewer_ui.png)
 
+## Why this exists
+
+When a pension fund or other LP considers investing in a PE fund, it sends a questionnaire of 100 to 300 questions on ESG, cybersecurity, valuation, fund size, key people and more. IR teams answer these by copying from old DDQs, policies and reports, which takes days. The risk is not typing time. It is stale answers, documents that contradict each other, and one LP seeing another LP's confidential terms. A wrong DDQ answer is a compliance and reputational problem.
+
+This tool speeds up the first draft and is built to be cautious rather than fluent:
+
+- **It abstains.** If the documents do not support an answer, it says "Can't answer" instead of guessing.
+- **It does not trust model confidence.** Status comes from deterministic rules, such as whether a cited quote appears word for word in its source and whether the source has expired.
+- **It catches the traps.** The mock data plants a conflicting AUM figure (£3.6bn vs £4.3bn), a stale valuation policy, a superseded quarterly report, a restricted side letter and unanswerable questions.
+- **A human approves everything.** Only reviewed text enters the answer library or the exported file.
+- **It reports its own failures.** The headline metric is the false-ready rate (a wrong answer marked ready), measured on a held-out split. See Results.
+
 ## Run it (free, offline)
 
+Everything runs on your machine. No account, API key, GPU or internet is needed after install.
+
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python data/mock/build_mock.py        # regenerates the mock library, questionnaire and golden set
 pytest -q                             # 20 tests
@@ -20,6 +35,53 @@ streamlit run app.py                  # reviewer UI (open /?draft=1 to start alr
 ```
 
 No API key, no GPU, no download. Retrieval is TF-IDF and the default drafter only reuses sentences from approved sources.
+
+## Architecture
+
+GitHub renders this diagram (a PNG copy is at `docs/architecture.png`). Each box names the module that does the work.
+
+```mermaid
+flowchart TD
+    XLSX["LP questionnaire (.xlsx)<br/>xlsx_io.parse_ddq"] --> PIPE["pipeline.py<br/>answer_question, once per question"]
+
+    subgraph KB["Knowledge base (local files)"]
+        DOCS["Fund documents<br/>data/mock/docs<br/>valid_until, supersedes, access"]
+        LIB["Approved answer library<br/>library.json, versioned"]
+    end
+
+    DOCS --> RET["retrieve.py<br/>TF-IDF index<br/>drops superseded and restricted docs"]
+    LIB --> RET
+
+    PIPE --> DRAFT
+    subgraph DRAFTING["draft.py (swappable drafter)"]
+        DRAFT["ExtractiveDrafter (default)<br/>OllamaDrafter (optional, untested live)"]
+        DRAFT --> STEP1{"Library answer<br/>similar enough?"}
+        STEP1 -- "yes" --> REUSE["Reuse approved answer"]
+        STEP1 -- "no" --> PICK["Pick best section and sentences<br/>from current documents"]
+    end
+    RET --> DRAFT
+
+    REUSE --> VERIFY
+    PICK --> VERIFY["verify.py<br/>every quote verbatim in source?<br/>every number inside a quote?"]
+    VERIFY --> STATUS["status.py<br/>rules, strictest first"]
+
+    STATUS --> CANT["Can't answer"]
+    STATUS --> REVIEW["Needs review"]
+    STATUS --> READY["Ready"]
+
+    CANT --> UI
+    REVIEW --> UI
+    READY --> UI["app.py (Streamlit reviewer UI)<br/>accept, edit, reject"]
+
+    UI --> APPLY["review.apply_review<br/>human-approved text only"]
+    APPLY -- "new version supersedes old" --> LIB
+    APPLY --> EXPORT["xlsx_io.export_ddq<br/>approved answers only"]
+    EXPORT --> OUT["Completed questionnaire (.xlsx)"]
+
+    EVAL["eval/run_eval.py<br/>golden.json, dev/test split"] -. "runs the same pipeline" .-> PIPE
+```
+
+The loop that matters: reviewed answers return to the library as new versions, so the next questionnaire starts with more approved answers, while the old versions stay on record.
 
 ## How it works
 
