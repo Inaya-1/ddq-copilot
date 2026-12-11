@@ -3,3 +3,12 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .venv/
+
+# never commit secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+*credentials*
