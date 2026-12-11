@@ -21,7 +21,19 @@ This tool speeds up the first draft and is built to be cautious rather than flue
 - **A human approves everything.** Only reviewed text enters the answer library or the exported file.
 - **It reports its own failures.** The headline metric is the false-ready rate (a wrong answer marked ready), measured on a held-out split. See Results.
 
-## Run it (free, offline)
+## Run it locally (free, offline, no account or API key)
+
+Needs Python 3.9+. From the project folder:
+
+```bash
+python3 -m venv .venv                      # one-off: a private Python environment for this project
+source .venv/bin/activate                  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py                       # opens http://localhost:8501
+```
+
+Press **Draft answers**. To stop it, press Ctrl+C in the terminal. Next time you only need the `source` and `streamlit run` lines.
+The full command list is below.
 
 Everything runs on your machine. No account, API key, GPU or internet is needed after install.
 
@@ -164,8 +176,7 @@ MEMO.md                  one-page memo for a partner
 
 ## Interface notes
 
-The reviewer UI follows Apple's design guidance ([emilkowalski/skills](https://github.com/emilkowalski/skills), [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill)):
-system font, light and dark themes that follow the system setting, status always shown as a word (never colour alone), 44px
-touch targets, press feedback, one prominent action per view, a segmented filter, a master list with a detail pane, and
-reduced-motion and high-contrast support. The first-run "Draft answers" button is in the page itself (it used to be only in the
-sidebar, which is collapsed on phones). Not done: a screen-reader pass and testing on a real phone.
+The reviewer UI uses the system font, light and dark themes that follow the system setting, status shown as a word (never colour alone),
+44px touch targets, a segmented filter, and a question list with a detail pane. It also respects reduced-motion and high-contrast
+settings. The first-run "Draft answers" button is in the page itself (it used to be only in the sidebar, which is collapsed on phones).
+Not done: a screen-reader pass and testing on a real phone.
