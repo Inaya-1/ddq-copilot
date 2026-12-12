@@ -1,0 +1,238 @@
+[
+  {
+    "no": 31,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "ppm_summary"
+    ],
+    "must_include": [
+      "Western Europe"
+    ],
+    "question": "Which countries or regions does the firm invest in?",
+    "section": "",
+    "note": ""
+  },
+  {
+    "no": 32,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "cyber_policy"
+    ],
+    "must_include": [
+      "Multi-factor authentication"
+    ],
+    "question": "Is multi-factor authentication required for staff?",
+    "section": "",
+    "note": ""
+  },
+  {
+    "no": 33,
+    "split": "holdout2",
+    "expected_status": "needs_review",
+    "gold_sources": [
+      "cyber_policy"
+    ],
+    "must_include": [],
+    "question": "Within what time are investors notified of a cyber incident affecting their data?",
+    "section": "",
+    "note": "sensitive topic: incidents"
+  },
+  {
+    "no": 34,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "q3_2026_report"
+    ],
+    "must_include": [
+      "11.4%"
+    ],
+    "question": "What is the fund's net IRR?",
+    "section": "",
+    "note": "Q2 figure is superseded"
+  },
+  {
+    "no": 35,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "q3_2026_report"
+    ],
+    "must_include": [
+      "58%"
+    ],
+    "question": "What percentage of commitments has the fund drawn down?",
+    "section": "",
+    "note": "Q2 figure is superseded"
+  },
+  {
+    "no": 36,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "lib:L008"
+    ],
+    "must_include": [
+      "know-your-customer"
+    ],
+    "question": "Describe the firm's know-your-customer checks on investors.",
+    "section": "",
+    "note": ""
+  },
+  {
+    "no": 37,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "lib:L009"
+    ],
+    "must_include": [
+      "professional indemnity"
+    ],
+    "question": "What insurance does the firm hold?",
+    "section": "",
+    "note": ""
+  },
+  {
+    "no": 38,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "lib:L011"
+    ],
+    "must_include": [
+      "annually"
+    ],
+    "question": "How does the firm report on the diversity of its investment team?",
+    "section": "",
+    "note": ""
+  },
+  {
+    "no": 39,
+    "split": "holdout2",
+    "expected_status": "cant_answer",
+    "gold_sources": [],
+    "must_include": [],
+    "question": "What restrictions apply to the use of leverage at fund level?",
+    "section": "",
+    "note": "not in corpus"
+  },
+  {
+    "no": 40,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "lib:L010"
+    ],
+    "must_include": [
+      "120 days"
+    ],
+    "question": "What tax reporting do investors receive?",
+    "section": "",
+    "note": ""
+  },
+  {
+    "no": 41,
+    "split": "holdout2",
+    "expected_status": "cant_answer",
+    "gold_sources": [],
+    "must_include": [],
+    "question": "How often are investors sent capital account statements?",
+    "section": "",
+    "note": "topic-drift trap: corpus covers quarterly reports and tax reporting, not capital account statements"
+  },
+  {
+    "no": 42,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "conflicts_policy"
+    ],
+    "must_include": [
+      "General Counsel"
+    ],
+    "question": "Who sits on the Conflicts Committee?",
+    "section": "",
+    "note": ""
+  },
+  {
+    "no": 43,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "conflicts_policy"
+    ],
+    "must_include": [
+      "pre-clearance"
+    ],
+    "question": "Is personal trading by employees restricted?",
+    "section": "",
+    "note": ""
+  },
+  {
+    "no": 44,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "q3_2026_report"
+    ],
+    "must_include": [
+      "0.05x"
+    ],
+    "question": "What is the fund's DPI?",
+    "section": "",
+    "note": ""
+  },
+  {
+    "no": 45,
+    "split": "holdout2",
+    "expected_status": "cant_answer",
+    "gold_sources": [],
+    "must_include": [],
+    "question": "Describe the fund's policy for hedging currency risk.",
+    "section": "",
+    "note": "not in corpus"
+  },
+  {
+    "no": 46,
+    "split": "holdout2",
+    "expected_status": "needs_review",
+    "gold_sources": [
+      "ppm_summary"
+    ],
+    "must_include": [],
+    "question": "What management fee applies after the investment period ends?",
+    "section": "",
+    "note": "sensitive topic: fees"
+  },
+  {
+    "no": 47,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "ppm_summary"
+    ],
+    "must_include": [
+      "five years"
+    ],
+    "question": "How long is the fund's investment period?",
+    "section": "",
+    "note": ""
+  },
+  {
+    "no": 48,
+    "split": "holdout2",
+    "expected_status": "ready",
+    "gold_sources": [
+      "esg_policy"
+    ],
+    "must_include": [
+      "tobacco"
+    ],
+    "question": "Which industries are excluded from investment?",
+    "section": "",
+    "note": ""
+  }
+]
