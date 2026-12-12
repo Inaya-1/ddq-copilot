@@ -15,15 +15,19 @@ A tool that drafts a first pass of a questionnaire from the fund's own approved 
 Reviewers accept or edit each answer. Approved answers go back into the library, so the next questionnaire starts further ahead. Only reviewer-approved answers are exported into the LP's file.
 
 ## What the test showed
-On 30 labelled mock questions, 6 of 6 unanswerable questions were refused, 97% of statuses matched my labels, and every quote shown was word for word in its source (guaranteed here because the drafter only copies sentences). On the 20 questions I held back, **2 of 10 answers marked ready were wrong** (a question about sectors answered with the ESG exclusions, and a question about reporting frequency answered with the tax reporting line). That is well above the 2% I would accept for anything sent to an LP.
+The first version got **2 of 10 Ready answers wrong** on held-out questions: a question about sectors was answered with the ESG exclusions, and a question about reporting frequency with the tax reporting line. Keyword matching could not tell the answers were about the wrong thing.
+
+I added a check on what kind of answer each question asks for (a duration, a frequency, a number, or a named thing such as "sectors"), and loose matches to past answers now go to review. To measure it fairly, I wrote 18 new questions and committed them before running the fix. On those, **0 of 7 Ready answers were wrong** (before the fix: 1 of 11), and all 3 unanswerable questions were refused.
+
+The cost: more correct answers now go to a reviewer (54% of should-be-ready answers stay Ready, down from 77%). For a document that goes to an LP, I would rather the reviewer opens an extra answer than trusts a wrong one.
 
 ## Risks
-- Ready is not safe yet. Until it is, a human should read every answer, and this tool should be pitched as a drafting aid.
+- Seven Ready answers is a small sample. Until it holds on a real questionnaire, a human should still skim Ready answers, and the tool should be pitched as a drafting aid.
 - The mock data is small, fictional and written by me, so the numbers will look better than real performance.
 - The time saving is unmeasured.
 
 ## Recommendation and next steps
-1. Add a second check that asks a model whether the quoted sentences actually answer the question, and re-run the eval. This targets both wrong-ready cases.
+1. Add a second check that asks a model whether the quoted sentences actually answer the question. This should win back answers the keyword rules now send to review.
 2. Pilot on one real, already-completed questionnaire with IR, using the firm's own approved answers inside the firm's environment.
 3. Time a real reviewer on 20 questions with and without the tool, then decide whether to extend it.
 4. Add document-level permissions and a compliance sign-off for sensitive topics before any wider use.

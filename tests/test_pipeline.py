@@ -157,3 +157,36 @@ def test_library_is_never_mutated_in_place(lib):
     entries = load_library(lib)
     add_version(entries, "q", "a", "x", date(2026, 12, 11), replaces_id="L001")
     assert next(e for e in entries if e["id"] == "L001")["answer"].startswith("Harbourline Capital Partners was founded")
+
+
+# --- topic check (ddq/status.topic_mismatch) -----------------------------------------------------------------------
+
+def test_wrong_topic_answer_is_not_ready(lib):
+    # 'invest' matches the ESG exclusions, but nothing cited mentions sectors
+    r = answer_question("Which sectors does the fund invest in?", idx(lib))
+    assert r["status"] != "ready"
+    assert any(f.startswith("off_topic:") for f in r["flags"])
+
+
+def test_how_often_needs_a_frequency_in_the_answer():
+    from ddq.status import ANSWER_TYPES
+    import re
+    pat, _, need = [t for t in ANSWER_TYPES if t[1] == "a frequency"][0]
+    assert re.search(pat, "How often are valuations done?", re.I)
+    assert re.search(need, "Valuations are performed quarterly.")
+    assert not re.search(need, "Valuations follow IPEV guidelines.")
+
+
+def test_loose_library_match_goes_to_review(lib):
+    r = answer_question("How often do investors receive reports on the fund?", idx(lib))
+    assert r["status"] != "ready"
+
+
+def test_close_library_match_stays_ready(lib):
+    r = answer_question("Describe the firm's history, headquarters and offices.", idx(lib))
+    assert r["status"] == "ready"
+
+
+def test_topic_check_can_be_switched_off(lib):
+    r = answer_question("Which sectors does the fund invest in?", idx(lib, cfg=Config(topic_check="off")))
+    assert r["status"] == "ready"   # the old behaviour, kept so the before/after can be reproduced

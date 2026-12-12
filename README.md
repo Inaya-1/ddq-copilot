@@ -19,7 +19,7 @@ This tool speeds up the first draft and is built to be cautious rather than flue
 - **It does not trust model confidence.** Status comes from deterministic rules, such as whether a cited quote appears word for word in its source and whether the source has expired.
 - **It catches the traps.** The mock data plants a conflicting AUM figure (£3.6bn vs £4.3bn), a stale valuation policy, a superseded quarterly report, a restricted side letter and unanswerable questions.
 - **A human approves everything.** Only reviewed text enters the answer library or the exported file.
-- **It reports its own failures.** The headline metric is the false-ready rate (a wrong answer marked ready), measured on a held-out split. See Results.
+- **It reports its own failures.** The headline metric is the false-ready rate (a wrong answer marked ready). The first version got 2 of 10 wrong on held-out questions; after the fix it is 0 of 7 on a fresh set. See Results.
 
 ## Run it locally (free, offline, no account or API key)
 
@@ -41,7 +41,7 @@ Everything runs on your machine. No account, API key, GPU or internet is needed 
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python data/mock/build_mock.py        # regenerates the mock library, questionnaire and golden set
-pytest -q                             # 20 tests
+pytest -q                             # 25 tests
 python eval/run_eval.py --show-failures
 streamlit run app.py                  # reviewer UI (open /?draft=1 to start already drafted); "Draft answers" uses the mock Northgate questionnaire
 ```
@@ -123,41 +123,51 @@ Other behaviour worth knowing:
 
 ## Results
 
-Thirty questions were labelled by hand (`data/mock/golden.json`): 16 should be ready, 8 need review, 6 cannot be answered.
-Ten are a **dev** split used while building. Twenty are a **test** split that I did not tune against.
+There are two labelled sets of questions (`data/mock/golden.json`, `data/mock/golden_holdout2.json`):
 
-| Metric | Dev (10) | Test (20) | All (30) |
-| --- | --- | --- | --- |
-| False-ready rate (wrong answer marked ready) | 0% (0/5) | **20% (2/10)** | 13% (2/15) |
-| Abstention recall (unanswerable marked can't answer) | 100% (1/1) | 100% (5/5) | 100% (6/6) |
-| Citation precision | 100% | 85% | 90% |
-| Source hit rate (a gold source was cited) | 100% | 73% | 83% |
-| Answer correctness (ready questions that contain the required facts) | 100% | 73% | 81% |
-| Status accuracy | 100% | 95% | 97% |
+- **Original 30**: 16 should be ready, 8 need review, 6 cannot be answered. Ten are a dev split used while building; twenty were a test split. I used the test split to diagnose the problem below, so it no longer counts as unseen.
+- **Fresh 18 (holdout2)**: written and committed *before* the fix was run against them, then run once. These are the honest numbers.
 
-Raw output is in `results/`. Reproduce with `python eval/run_eval.py`.
+The headline metric is the **false-ready rate**: of the answers marked Ready, how many were wrong. A wrong answer marked Ready is the one that reaches an LP.
 
-### What the held-out test found
+| Metric | Fresh 18, before fix | **Fresh 18, after fix** | Original 30, before | Original 30, after |
+| --- | --- | --- | --- | --- |
+| False-ready rate | 9% (1/11) | **0% (0/7)** | 13% (2/15) | 0% (0/11) |
+| Abstention recall | 100% (3/3) | 100% (3/3) | 100% (6/6) | 100% (6/6) |
+| Citation precision | 100% | 100% | 90% | 90% |
+| Answer correctness (should-be-ready answers marked ready with the right facts) | 77% | 54% | 81% | 69% |
+| Status accuracy | 89% | 67% | 97% | 83% |
 
-The design target was a false-ready rate of at most 2%. **This baseline does not meet it.** Two answers were marked ready that should not have been:
+Raw output is in `results/` (`topic_check.txt` after, `holdout2_before_fix.json` and `final.txt` before). Reproduce with `python eval/run_eval.py --split everything`, and the old behaviour with `Config(topic_check="off")`.
 
-- **Q3 "Which sectors does the fund invest in?"** was answered from the ESG exclusions section, because the single word *invest* matched. Support was exactly at the 50% threshold.
-- **Q23 "How often do investors receive reports?"** matched the library answer about *tax* reporting because *investors* and *reporting* overlap.
+### What went wrong, and the fix
 
-One safe miss: **Q12** (exclusion list) was marked can't answer because the question uses words the policy does not.
+The first version marked two wrong answers Ready on the test split:
 
-A keyword-overlap check cannot tell that an answer is about the wrong thing. The real fix is a second model call that judges whether the quoted sentences answer the question, and the Ollama adapter is where that would go. It is not built or measured here.
+- **"Which sectors does the fund invest in?"** was answered from the ESG exclusions, because the word *invest* matched and *sectors* did not.
+- **"How often do investors receive reports?"** reused the library answer about *tax* reporting, because *investors* and *reporting* overlap.
 
-### A fix that made things worse
+Keyword overlap cannot tell that an answer is about the wrong thing. The fix (`ddq/status.py`, `topic_mismatch`) adds an expected-answer-type check, a standard technique from question answering. Any of these sends an answer to **Needs review**:
 
-I tried IDF-weighting the coverage check and requiring a library question's own words to appear in the new question (`python eval/run_eval.py --experiment-idf`). Test status accuracy fell from 95% to 80%, and Q23 stayed wrong, so the default stays on the simpler version. I chose between the two after seeing test results, so the test numbers above are slightly optimistic.
+1. The question asks *how long*, *how often* or *how many*, and the answer contains no duration, frequency or number.
+2. A *which/what* question's focus word (for example *sectors*) is not in the cited text or its heading.
+3. A library answer was reused on a loose match (similarity below `lib_sim_high`) rather than a close one.
+
+These rules can only move an answer from Ready to Needs review, never the other way, so they cannot add false-readies.
+
+### The trade-off
+
+The fix is deliberately cautious. Fewer correct answers are marked Ready (answer correctness on the fresh set fell from 77% to 54%), so a reviewer opens more answers. Each one was sent to review for a specific, readable reason. Examples from the fresh set: *"What percentage of commitments has the fund drawn down?"* went to review because the source says "58%" rather than "percentage", and two KYC and insurance answers were reused from the library on loose matches. For an LP-facing document, I think an extra review is the right price for a Ready label that can be trusted. A model-based relevance check (below) should win most of these back.
+
+An earlier attempt (IDF-weighted coverage, `--experiment-idf`) made test accuracy worse and did not fix the reporting question, so it stays off.
 
 ## Honest limits
 
 - **Everything is mock, and I wrote the corpus, the labels and the rules.** That makes the numbers optimistic. They show the harness works, not how this would perform on a real fund's documents.
 - **No language model was run.** The default drafter is extractive. `OllamaDrafter` (`ddq/draft.py`) is written and its reply parsing and verification are unit tested, but it has not been run against a live model, so I have no accuracy numbers for it.
 - **TF-IDF, not embeddings.** Chosen so it runs offline for free. Expect weaker retrieval on paraphrased questions.
-- **Thirty questions, not fifty.** Too small for tight confidence intervals. One question moves a rate by several points.
+- **48 questions in total, 18 of them fresh.** Too small for tight confidence intervals. One question moves a rate by several points, so 0% false-ready on 7 Ready answers is encouraging, not proof.
+- **The topic check is lexical.** It cannot recognise that "58%" answers a question about a percentage. The next step is a second model call that judges whether the quoted sentences answer the question; `OllamaDrafter` is where that would go.
 - **Time saving is not measured.** I have no data on how long a real DDQ takes with and without this. Measure it with real reviewers before claiming anything.
 - **No auth, no database, no queue.** State is JSON files in `.ddq_state/`. The design doc proposes Postgres with pgvector and roles for a real deployment.
 - Library entries expire at their `valid_until` (12 months after approval by default). Documents are checked against their own `valid_until`.
@@ -168,7 +178,7 @@ I tried IDF-weighting the coverage check and requiring a library question's own 
 app.py                   Streamlit reviewer UI
 ddq/                     corpus, retrieve, draft, verify, status, pipeline, review, xlsx_io
 data/mock/               fictional docs, library, questionnaire, golden set, build_mock.py
-eval/run_eval.py         metrics, dev/test split
+eval/run_eval.py         metrics: dev, test and fresh holdout2 sets
 tests/                   pipeline and app tests
 results/                 saved eval output, including the experiment that did not help
 MEMO.md                  one-page memo for a partner

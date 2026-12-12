@@ -29,8 +29,11 @@ def gold_source_ids(g):
 
 def evaluate(split="all", cfg=None, drafter=None, library_path=None):
     cfg = cfg or Config()
-    golden = json.loads((MOCK_DIR / "golden.json").read_text(encoding="utf-8"))
-    if split != "all":
+    if split == "holdout2":
+        golden = json.loads((MOCK_DIR / "golden_holdout2.json").read_text(encoding="utf-8"))
+    else:
+        golden = json.loads((MOCK_DIR / "golden.json").read_text(encoding="utf-8"))
+    if split not in ("all", "holdout2"):
         golden = [g for g in golden if g["split"] == split]
     index = build_index(MOCK_DIR / "docs", library_path or MOCK_DIR / "library.json", LP, cfg)
     rows = []
@@ -90,13 +93,13 @@ def print_report(m, rows, label, show_failures):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="all", choices=["dev", "test", "all"])
+    ap.add_argument("--split", default="all", choices=["dev", "test", "all", "holdout2", "everything"])
     ap.add_argument("--show-failures", action="store_true")
     ap.add_argument("--json", help="write metrics to this path")
     ap.add_argument("--experiment-idf", action="store_true", help="IDF-weighted coverage + reverse library check (worse on held-out data)")
     a = ap.parse_args()
     out = {}
-    for sp in (["dev", "test", "all"] if a.split == "all" else [a.split]):
+    for sp in ({"all": ["dev", "test", "all"], "everything": ["dev", "test", "all", "holdout2"]}.get(a.split) or [a.split]):
         cfg = Config(weighted_coverage=True, lib_reverse_cov=0.5) if a.experiment_idf else Config()
         m, rows = evaluate(sp, cfg=cfg)
         print_report(m, rows, sp, a.show_failures)

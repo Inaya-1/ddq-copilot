@@ -1,0 +1,68 @@
+
+=== dev  (n=10) ===
+false-ready rate        0%   (0 of 5 predicted-ready answers)
+abstention recall     100%   (of 1 unanswerable questions)
+citation precision    100%   (13 citations)
+source hit rate       100%   (of 9 questions with gold sources)
+answer correctness    100%   (of 5 questions that should be ready)
+status accuracy       100%
+confusion (gold -> predicted): {'cant_answer->cant_answer': 1, 'needs_review->needs_review': 4, 'ready->ready': 5}
+
+=== test  (n=20) ===
+false-ready rate        0%   (0 of 6 predicted-ready answers)
+abstention recall     100%   (of 5 unanswerable questions)
+citation precision     85%   (26 citations)
+source hit rate        73%   (of 15 questions with gold sources)
+answer correctness     55%   (of 11 questions that should be ready)
+status accuracy        75%
+confusion (gold -> predicted): {'cant_answer->cant_answer': 5, 'needs_review->needs_review': 4, 'ready->cant_answer': 1, 'ready->needs_review': 4, 'ready->ready': 6}
+  Q 3 gold=ready        pred=needs_review off_topic: the question asks about 'sector' and the cited text does not mention it
+      Which sectors does the fund invest in?
+  Q 6 gold=ready        pred=needs_review off_topic: the question asks about 'size' and the cited text does not mention it
+      What was the size and date of the fund's final close?
+  Q12 gold=ready        pred=cant_answer  sources cover only 40% of the question's key terms
+      Does the firm apply an exclusion list for ESG reasons? Please list the excluded activities.
+  Q14 gold=ready        pred=needs_review off_topic: the question asks about 'stage' and the cited text does not mention it
+      At what stage is ESG due diligence performed on a prospective investment?
+  Q23 gold=ready        pred=needs_review loose_match: library answer reused at similarity 0.39; confirm it answers this question
+      How often do investors receive reports on the fund?
+
+=== all  (n=30) ===
+false-ready rate        0%   (0 of 11 predicted-ready answers)
+abstention recall     100%   (of 6 unanswerable questions)
+citation precision     90%   (39 citations)
+source hit rate        83%   (of 24 questions with gold sources)
+answer correctness     69%   (of 16 questions that should be ready)
+status accuracy        83%
+confusion (gold -> predicted): {'cant_answer->cant_answer': 6, 'needs_review->needs_review': 8, 'ready->cant_answer': 1, 'ready->needs_review': 4, 'ready->ready': 11}
+  Q 3 gold=ready        pred=needs_review off_topic: the question asks about 'sector' and the cited text does not mention it
+      Which sectors does the fund invest in?
+  Q 6 gold=ready        pred=needs_review off_topic: the question asks about 'size' and the cited text does not mention it
+      What was the size and date of the fund's final close?
+  Q12 gold=ready        pred=cant_answer  sources cover only 40% of the question's key terms
+      Does the firm apply an exclusion list for ESG reasons? Please list the excluded activities.
+  Q14 gold=ready        pred=needs_review off_topic: the question asks about 'stage' and the cited text does not mention it
+      At what stage is ESG due diligence performed on a prospective investment?
+  Q23 gold=ready        pred=needs_review loose_match: library answer reused at similarity 0.39; confirm it answers this question
+      How often do investors receive reports on the fund?
+
+=== holdout2  (n=18) ===
+false-ready rate        0%   (0 of 7 predicted-ready answers)
+abstention recall     100%   (of 3 unanswerable questions)
+citation precision    100%   (19 citations)
+source hit rate        87%   (of 15 questions with gold sources)
+answer correctness     54%   (of 13 questions that should be ready)
+status accuracy        67%
+confusion (gold -> predicted): {'cant_answer->cant_answer': 3, 'needs_review->needs_review': 2, 'ready->cant_answer': 2, 'ready->needs_review': 4, 'ready->ready': 7}
+  Q31 gold=ready        pred=cant_answer  sources cover only 33% of the question's key terms
+      Which countries or regions does the firm invest in?
+  Q35 gold=ready        pred=needs_review off_topic: the question asks about 'percentage' and the cited text does not mention it
+      What percentage of commitments has the fund drawn down?
+  Q36 gold=ready        pred=needs_review loose_match: library answer reused at similarity 0.50; confirm it answers this question
+      Describe the firm's know-your-customer checks on investors.
+  Q37 gold=ready        pred=needs_review loose_match: library answer reused at similarity 0.40; confirm it answers this question
+      What insurance does the firm hold?
+  Q47 gold=ready        pred=needs_review off_topic: the question asks for a duration and the answer gives none
+      How long is the fund's investment period?
+  Q48 gold=ready        pred=cant_answer  sources cover only 33% of the question's key terms
+      Which industries are excluded from investment?

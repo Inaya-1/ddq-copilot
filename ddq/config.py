@@ -16,6 +16,7 @@ class Config:
     lib_sim_low: float = 0.20          # library match needs enough question coverage as well
     lib_reverse_cov: float = 0.0       # EXPERIMENT (off): share of a library question's own words that must appear in the new question
     weighted_coverage: bool = False    # EXPERIMENT (off): IDF-weight the coverage check; worsened held-out accuracy, see results/
+    topic_check: str = "on"            # "on": off-topic answers go to review (see status.topic_mismatch); "off": the old behaviour
     min_support: float = 0.5           # share of the question's content words the cited text must cover
     library_valid_days: int = 365      # approved answers expire after this long
 

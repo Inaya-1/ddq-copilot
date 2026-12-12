@@ -1,0 +1,88 @@
+{
+  "dev": {
+    "n": 10,
+    "false_ready_rate": 0.0,
+    "n_pred_ready": 5,
+    "n_false_ready": 0,
+    "abstention_recall": 1.0,
+    "n_unanswerable": 1,
+    "citation_precision": 1.0,
+    "n_citations": 13,
+    "retrieval_recall": 1.0,
+    "n_with_gold": 9,
+    "answer_correctness": 1.0,
+    "n_ready_gold": 5,
+    "status_accuracy": 1.0,
+    "confusion": {
+      "cant_answer->cant_answer": 1,
+      "needs_review->needs_review": 4,
+      "ready->ready": 5
+    }
+  },
+  "test": {
+    "n": 20,
+    "false_ready_rate": 0.0,
+    "n_pred_ready": 6,
+    "n_false_ready": 0,
+    "abstention_recall": 1.0,
+    "n_unanswerable": 5,
+    "citation_precision": 0.8461538461538461,
+    "n_citations": 26,
+    "retrieval_recall": 0.7333333333333333,
+    "n_with_gold": 15,
+    "answer_correctness": 0.5454545454545454,
+    "n_ready_gold": 11,
+    "status_accuracy": 0.75,
+    "confusion": {
+      "cant_answer->cant_answer": 5,
+      "needs_review->needs_review": 4,
+      "ready->cant_answer": 1,
+      "ready->needs_review": 4,
+      "ready->ready": 6
+    }
+  },
+  "all": {
+    "n": 30,
+    "false_ready_rate": 0.0,
+    "n_pred_ready": 11,
+    "n_false_ready": 0,
+    "abstention_recall": 1.0,
+    "n_unanswerable": 6,
+    "citation_precision": 0.8974358974358975,
+    "n_citations": 39,
+    "retrieval_recall": 0.8333333333333334,
+    "n_with_gold": 24,
+    "answer_correctness": 0.6875,
+    "n_ready_gold": 16,
+    "status_accuracy": 0.8333333333333334,
+    "confusion": {
+      "cant_answer->cant_answer": 6,
+      "needs_review->needs_review": 8,
+      "ready->cant_answer": 1,
+      "ready->needs_review": 4,
+      "ready->ready": 11
+    }
+  },
+  "holdout2": {
+    "n": 18,
+    "false_ready_rate": 0.0,
+    "n_pred_ready": 7,
+    "n_false_ready": 0,
+    "abstention_recall": 1.0,
+    "n_unanswerable": 3,
+    "citation_precision": 1.0,
+    "n_citations": 19,
+    "retrieval_recall": 0.8666666666666667,
+    "n_with_gold": 15,
+    "answer_correctness": 0.5384615384615384,
+    "n_ready_gold": 13,
+    "status_accuracy": 0.6666666666666666,
+    "confusion": {
+      "cant_answer->cant_answer": 3,
+      "needs_review->needs_review": 2,
+      "ready->cant_answer": 2,
+      "ready->needs_review": 4,
+      "ready->ready": 7
+    }
+  }
+}
